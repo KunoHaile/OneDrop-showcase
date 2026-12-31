@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneDrop - OSC key</title>
+<meta name="description" content="Press the OneDrop dub test oscillator key in your browser.">
+<style>
+  :root {
+    --page: #0e0d0b;
+    --silk: #ede0c8;      /* panel SILK, docs/DESIGN_SYSTEM.md */
+    --muted: #a59c8b;     /* 7.3:1 on the page */
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--page);
+    color: var(--muted);
+    font: 12px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-text-size-adjust: 100%;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 32px 20px;
+    text-align: center;
+  }
+  /* 248 px of the panel's own brass at 2x, shown at 124 pt. */
+  .brass {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    background: url(brass.png) 0 0 / 124px 124px no-repeat;
+  }
+  .key {
+    position: absolute;
+    left: 40px;
+    top: 40px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .key img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .key .lit, .key .down { opacity: 0; }
+  .key:focus { outline: none; }
+  .key:focus-visible { outline: 1px solid var(--silk); outline-offset: 3px; }
+  .caption {
+    margin: 0;
+    color: var(--silk);
+    font: bold 11px/1 Helvetica, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.08em;
+  }
+  .caption span + span { margin-left: 1.6em; }
+  .hint { margin: -12px 0 0; }
+  .level {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: bold 10px/1 Helvetica, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.08em;
+  }
+  .level input {
+    width: 140px;
+    height: 44px;
+    margin: 0;
+    accent-color: #b89a5a;
+  }
+  .level output {
+    width: 7.5em;
+    text-align: left;
+    color: var(--silk);
+    font-variant-numeric: tabular-nums;
+  }
+  .warn { margin: -14px 0 0; font-size: 11px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brass">
+    <button class="key" id="key" type="button" aria-pressed="false"
+            aria-label="OSC key. Hold for a steady test tone, tap for a blip.">
+      <img class="off" src="key-off.png" alt="" width="44" height="44">
+      <img class="lit" src="key-lit.png" alt="" width="44" height="44">
+      <img class="down" src="key-down.png" alt="" width="44" height="44">
+    </button>
+  </div>
+
+  <p class="caption"><span>DUB TEST OSCILLATOR</span><span>G#5 830.61 Hz</span></p>
+  <p class="hint">Hold for a tone. Tap for a blip. Space works too.</p>
+
+  <label class="level" for="level">
+    LEVEL
+    <input id="level" type="range" min="-36" max="0" step="1" value="-18"
+           aria-valuetext="-18 dBFS">
+    <output id="levelOut" for="level">-18 dBFS</output>
+  </label>
+  <p class="warn">Turn your headphones down before the first press.</p>
+</main>
+<script src="osc.js"></script>
+</body>
+</html>

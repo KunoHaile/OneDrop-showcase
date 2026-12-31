@@ -1,0 +1,198 @@
+:root {
+  --page: #0e0d0b;
+  --silk: #ede0c8;      /* panel SILK, docs/DESIGN_SYSTEM.md */
+  --ink: #1a1206;       /* key face INK */
+  --muted: #a59c8b;     /* 7.3:1 on the page */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; overflow-x: hidden; }
+body {
+  background: var(--page);
+  color: var(--muted);
+  font: 12px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 40px 12px 48px;
+  text-align: center;
+}
+p { margin: 0; max-width: 34em; }
+
+/* The stage is the brass tier at 1 pt = 1 CSS px. .fit takes the scaled
+   size so the layout below it follows. */
+.fit { position: relative; width: 928px; height: 256px; max-width: calc(100vw - 24px); overflow: visible; }
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 928px;
+  height: 256px;
+  overflow: hidden;
+  transform-origin: 0 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.abs { position: absolute; display: block; }
+img { -webkit-user-drag: none; pointer-events: none; }
+.plate { left: 0; top: 0; width: 928px; height: 256px; }
+
+/* The plugin's hwBevel and contour line (LAF_Hardware.js), same values. */
+.bevel {
+  left: 0; top: 0; width: 928px; height: 256px;
+  border-top: 2px solid rgba(255, 255, 255, 0.165);
+  border-left: 2px solid rgba(255, 255, 255, 0.078);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.4);
+  border-right: 2px solid rgba(0, 0, 0, 0.235);
+}
+.bevel::after {
+  content: "";
+  position: absolute;
+  left: -1px; top: -1px; right: -1px; bottom: -2px;
+  border: 1.4px solid rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+/* DUB FILTER */
+.knob {
+  position: absolute;
+  left: 396px;
+  top: 61px;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  cursor: ns-resize;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.knob:focus { outline: none; }
+.knob:focus-visible { outline: 1px solid var(--silk); outline-offset: 6px; }
+.layer { position: absolute; left: 0; top: 0; width: 136px; height: 136px; transition: opacity 100ms linear; }
+.turn, .fixed { left: 1px; top: 1px; width: 134px; height: 134px; }
+.turn { transform-origin: 67px 67px; }
+.glow {
+  left: 28px;
+  top: 28px;
+  width: 79px;
+  height: 79px;
+  background: url(img/glow.png) 0 0 / 79px 869px no-repeat;
+}
+
+/* Below the tier */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
+}
+/* The plugin's PLAY/STOP key, 84 x 20 pt art in a 44 pt high target. */
+.play {
+  position: relative;
+  width: 84px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.play img { position: absolute; left: 0; top: 12px; width: 84px; height: 20px; }
+.play .litf { opacity: 0; }
+.play span {
+  position: absolute;
+  left: 0; right: 0; top: 12px;
+  font: bold 9px/20px Helvetica, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--silk);
+}
+.play[aria-pressed="true"] .litf { opacity: 1; }
+.play[aria-pressed="true"] span { color: var(--ink); }
+.play:active img, .play:active span { transform: translateY(1px); }
+.play:focus { outline: none; }
+.play:focus-visible { outline: 1px solid var(--silk); outline-offset: 2px; }
+
+/* Levels as stepped panel type, no browser controls. */
+.level {
+  display: flex;
+  align-items: center;
+  font: bold 10px/1 Helvetica, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lname { margin-right: 4px; }
+.step {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: var(--silk);
+  font: bold 15px/44px Helvetica, "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.step:disabled { color: #5d574d; cursor: default; }
+.step:active:not(:disabled) { transform: translateY(1px); }
+.step:focus { outline: none; }
+.step:focus-visible { outline: 1px solid var(--silk); outline-offset: -8px; }
+.level output {
+  min-width: 5.6em;
+  text-align: center;
+  color: var(--silk);
+  text-transform: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.readout {
+  color: var(--silk);
+  font: bold 11px/1 Helvetica, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.readout span + span { margin-left: 1.6em; display: inline-block; min-width: 5em; text-align: left; font-variant-numeric: tabular-nums; }
+.source { color: var(--silk); }
+.warn, .note { font-size: 11px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .layer { transition: none; }
+}
+
+/* OSC key, as on ../play */
+.key {
+  position: absolute;
+  left: 56px;
+  top: 110px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.key img { position: absolute; left: 0; top: 0; width: 44px; height: 44px; }
+.key .lit, .key .down { opacity: 0; }
+.key:focus { outline: none; }
+.key:focus-visible { outline: 1px solid var(--silk); outline-offset: 3px; }
+.note a { color: var(--silk); text-underline-offset: 3px; }
+.note a:focus-visible { outline: 1px solid var(--silk); outline-offset: 3px; }
+/* At least 44 pt to touch however small the stage is drawn: the key's
+   hit area grows over the static art round it (face.js sets --hit). */
+.key::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--hit, 0px));
+  top: calc(-1 * var(--hit, 0px));
+  right: calc(-1 * var(--hit, 0px));
+  bottom: calc(-1 * var(--hit, 0px));
+}
+.readout span + span { text-transform: none; }

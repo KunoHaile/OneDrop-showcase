@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneDrop - DUB FILTER</title>
+<meta name="description" content="Turn the OneDrop DUB FILTER over a looping break, in your browser.">
+<link rel="stylesheet" href="face.css">
+</head>
+<body>
+<main>
+  <!-- The brass tier at plugin size, 928 x 256 pt. 2x art drawn at half
+       size; face.js scales the whole stage down on narrow screens. -->
+  <div class="fit" id="fit">
+    <div class="stage" id="stage">
+      <img class="abs plate" src="img/plate.png" alt="" width="928" height="256">
+      <div class="abs bevel" aria-hidden="true"></div>
+      <!-- plate.png is the whole static tier as the plugin draws it today
+           (plate, engraved scale, captions, VARISPEED, dub row, lamp,
+           HATS), composited at 2x. Only the OSC key and DUB FILTER live. -->
+
+      <!-- OSC key, the plugin's pnlOsc at 56, 110. Runs ../play/osc.js
+           unchanged; its frames load from ../play so the art swaps there. -->
+      <button class="key" id="key" type="button" aria-pressed="false"
+              aria-label="Test OSC key. Hold for a steady test tone, tap for a blip.">
+        <img class="off" src="../play/key-off.png" alt="" width="44" height="44">
+        <img class="lit" src="../play/key-lit.png" alt="" width="44" height="44">
+        <img class="down" src="../play/key-down.png" alt="" width="44" height="44">
+      </button>
+
+      <!-- DUB FILTER: the plugin's knob box, 136 pt at 396, 61 (hub 464, 129). -->
+      <div class="knob" id="knob" role="slider" tabindex="0"
+           aria-label="DUB FILTER" aria-valuemin="0" aria-valuemax="10"
+           aria-valuenow="0" aria-valuetext="Bypass">
+        <img class="abs" src="img/knob-shadow.png" alt="" style="left:0;top:0;width:136px;height:136px">
+        <div class="layer lit" id="lit">
+          <img class="abs turn" id="turnLit" src="img/knob-turn.png" alt="">
+          <div class="abs glow" id="glow"></div>
+          <img class="abs fixed" src="img/knob-fixed.png" alt="">
+        </div>
+        <div class="layer unlit" id="unlit">
+          <img class="abs turn" id="turnUnlit" src="img/knob-unlit-turn.png" alt="">
+          <img class="abs fixed" src="img/knob-unlit-fixed.png" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="play" id="play" type="button" aria-pressed="false">
+      <img class="rest" src="img/play-rest.png" alt="" width="84" height="20">
+      <img class="litf" src="img/play-lit.png" alt="" width="84" height="20">
+      <span>PLAY/STOP</span>
+    </button>
+
+    <div class="level" role="group" aria-label="Break level">
+      <span class="lname" aria-hidden="true">Break</span>
+      <button type="button" class="step" id="breakDown" aria-label="Break level down 3 dB">&minus;</button>
+      <output id="breakOut" aria-live="polite">-15 dB</output>
+      <button type="button" class="step" id="breakUp" aria-label="Break level up 3 dB">+</button>
+    </div>
+    <div class="level" role="group" aria-label="Test OSC level">
+      <span class="lname" aria-hidden="true">Test OSC</span>
+      <button type="button" class="step" id="oscDown" aria-label="Test OSC level down 3 dB">&minus;</button>
+      <output id="levelOut" aria-live="polite">-18 dBFS</output>
+      <button type="button" class="step" id="oscUp" aria-label="Test OSC level up 3 dB">+</button>
+      <!-- osc.js reads this input; the steps above drive it. -->
+      <input id="level" type="range" min="-36" max="0" step="1" value="-18" hidden>
+    </div>
+  </div>
+
+  <p class="readout" aria-live="polite"><span>DUB FILTER</span><span id="readout">BYP</span></p>
+  <p class="hint">Drag the knob up or down, or tap a number on the scale. Arrow keys work too.
+    Hold the red key for the test OSC, tap it for a blip. Space works too.</p>
+  <p class="source" id="source">TEST LOOP: a stand-in beat made in your browser, not OneDrop's samples.</p>
+  <p class="warn">Turn your headphones down first. The filter peaks up to 13 dB at its corner.</p>
+  <p class="note">The filter is OneDrop's own code, ported line by line and checked against the plugin. Only the DUB FILTER and the test OSC work here. As in the plugin, the test OSC joins after the filter, so the knob does not change it.</p>
+  <p class="note"><a href="../play/">TEST OSC on its own</a></p>
+</main>
+<script src="face.js"></script>
+<script>
+  /* osc.js fetches "spring.wav" from the page folder; the file lives in
+     ../play. Point that one request there, leave osc.js untouched. */
+  (function () {
+    var f = window.fetch;
+    if (!f) return;
+    window.fetch = function (url, opt) {
+      if (url === "spring.wav") url = "../play/spring.wav";
+      return f.call(window, url, opt);
+    };
+  })();
+</script>
+<script src="../play/osc.js"></script>
+</body>
+</html>

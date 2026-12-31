@@ -1,0 +1,31 @@
+DEMO BREAK RENDER SPEC (face/audio/demo-break.m4a)
+
+Goal: OneDrop's own drums, dry of the DUB FILTER, so the web filter is
+the only filter. The page loops it seamlessly over the exact loop points
+in demo-break.json.
+
+1. Live HISE, transport stopped. Load the owner's demo preset.
+2. DUB FILTER knob to BYP (detent 0). HATS key off (whole kit).
+3. Put after-filter stages at neutral so the web chain (filter, level,
+   limiter) matches the plugin's (filter, then the rest): DELAY MIX 0,
+   SPACE 0, INPUT dB 0, OUTPUT dB 0, OSC off, VARISPEED off. If the owner
+   wants his echo and spring in the demo, keep them and note it: the web
+   filter then sits after the echo, the plugin's sits before it.
+4. Transport at the preset's tempo, 4/4. Record the master out, 48 kHz,
+   24 bit WAV, 10 bars from a bar line: bar 1 pre-roll, bars 2..9 the
+   loop, bar 10 tail. The pattern must repeat every 8 bars (or 1, 2, 4),
+   so bar 1 carries the same tails into bar 2 as bar 9 carries into 10.
+5. Level: peak -6 dBFS (gain only, no extra limiting). The BELL peak
+   adds up to +13 dB at the corner; the page has a level and a limiter.
+6. Encode (writes the AAC priming info decoders trim):
+     afconvert -f m4af -d aac -b 160000 -s 3 demo.wav demo-break.m4a
+   Must be under 1 MB (10 bars at 140 BPM is about 17 s, about 350 KB).
+7. Write demo-break.json next to it (seconds, B = 240 / BPM):
+     { "bpm": <BPM>, "bars": 8, "loopStart": B, "loopEnd": 9 * B }
+   Example at 140 BPM: loopStart 1.7142857, loopEnd 15.4285714.
+8. Check: open face/ over http, PLAY, listen at the loop point for a
+   click or a gap; the source line must read "Demo break: ...".
+   Never name the preset in any file, caption or commit.
+
+With no demo-break.json the page plays the generated TEST loop and says
+so on the page.

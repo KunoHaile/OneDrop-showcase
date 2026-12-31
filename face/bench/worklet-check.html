@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>DUB FILTER worklet check</title>
+<!-- Runs the AudioWorklet in an OfflineAudioContext and compares it with
+     the same engine run on the main thread. Open over http. -->
+<pre id="out">running</pre>
+<script src="../dubfilter.js"></script>
+<script>
+(async function () {
+  const fs = 48000, n = 24000, lines = [];
+  let worst = 0;
+  for (let d = 0; d <= 10; d++) {
+    const ctx = new OfflineAudioContext(2, n, fs);
+    await ctx.audioWorklet.addModule("../dubfilter.js");
+    const buf = ctx.createBuffer(1, n, fs), x = buf.getChannelData(0);
+    let s = 0x12345678;
+    for (let i = 0; i < n; i++) { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; x[i] = s / 4294967296 - 0.5; }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const node = new AudioWorkletNode(ctx, "onedrop-dub-filter",
+      { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], processorOptions: { detent: d } });
+    src.connect(node); node.connect(ctx.destination); src.start(0);
+    const out = (await ctx.startRendering()).getChannelData(0);
+    const e = new DubFilterEngine(1); e.prepare(fs); e.setDetent(d);
+    const ref = Float32Array.from(x);
+    for (let p = 0; p < n; p += 128) e.process([ref.subarray(p, p + 128)], Math.min(128, n - p));
+    let m = 0, pk = 0;
+    for (let i = 0; i < n; i++) { m = Math.max(m, Math.abs(out[i] - ref[i])); pk = Math.max(pk, Math.abs(out[i])); }
+    worst = Math.max(worst, m);
+    lines.push("detent " + d + "  max err " + m.toExponential(2) + "  peak " + pk.toFixed(3));
+  }
+  lines.push("worst " + worst.toExponential(2) + (worst < 1e-5 ? " PASS" : " FAIL"));
+  document.getElementById("out").textContent = lines.join("\n");
+})().catch(e => { document.getElementById("out").textContent = "ERROR " + e; });
+</script>
