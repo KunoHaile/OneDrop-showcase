@@ -4,9 +4,9 @@
 play, and the hi-hats sit in the roots pocket, locked to your song.
 
 <p align="center">
-  <img src="media/panel-face.webp" width="1000" alt="The whole OneDrop panel with the MIX console open">
+  <img src="media/panel-face.webp" width="1000" alt="The whole OneDrop panel">
 </p>
-<p align="center"><sub>The whole panel with the MIX console open, strip lines straight and the rack ears in one finish. Live capture from the plugin at 1x, 31 December 2026. The preset name window is blanked.</sub></p>
+<p align="center"><sub>The whole panel at rest, with the worn rack ears. Live capture from the plugin at 1x, 31 December 2026. The preset and groove names are blanked.</sub></p>
 
 ---
 
@@ -154,7 +154,7 @@ The KIT drawer picks each drum's source and shapes its sample.
 <p align="center">
   <img src="media/hat-edit.png" width="928" alt="The HAT EDIT drawer">
 </p>
-<p align="center"><sub>HAT EDIT on walnut: the eight measured bars of the loaded groove as velocity cells, BAR 1 on the screen slot by slot, SNAP, COPY BAR, RESET and PENCIL. Live capture at 1x, 31 December 2026. Groove name blanked.</sub></p>
+<p align="center"><sub>HAT EDIT on walnut: the groove name window centred over the eight measured bars of the loaded groove as velocity cells, BAR 1 on the screen slot by slot, SNAP, COPY BAR, RESET and PENCIL. Live capture at 1x, 31 December 2026. Groove name blanked.</sub></p>
 
 HAT EDIT shows the measured hat bars, slot by slot, with a pencil to edit
 a hit. On the main panel a scope draws each hat hit against the grid as the
